@@ -44,6 +44,9 @@ config LIBFFI
        bool "libffi - A Portable Foreign Function Interface Library"
        default n
        select LIBPTHREAD_EMBEDDED
+       help
+         Only supported on x86_64: the port builds only the
+         x86_64 libffi sources, for both GCC versions.
 if LIBFFI
 endif
 

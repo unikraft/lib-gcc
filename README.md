@@ -9,6 +9,10 @@ libraries to build. In addition,
 
 For libffi you will need the pthread\_embedded external library too.
 
+libffi is only supported on x86\_64, for both GCC versions: the port
+builds only the x86\_64 libffi sources and ships x86-only target headers
+(`ffitarget.h`).
+
 For libbacktrace you will need the following external libraries:
 + compiler-rt 
 + libunwind

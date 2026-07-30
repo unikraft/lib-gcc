@@ -60,6 +60,8 @@ LIBGCC_EXTRACTED = $(LIBGCC_ORIGIN)/gcc-$(LIBGCC_VERSION)
 LIBBACKTRACE_EXTRACTED = $(LIBGCC_EXTRACTED)/libbacktrace
 LIBFFI_EXTRACTED = $(LIBGCC_EXTRACTED)/libffi
 
+LIBFFI_INC = $(LIBGCC_BASE)/libffi/include/$(LIBGCC_VERSION)
+
 ################################################################################
 # Library includes
 ################################################################################
@@ -69,8 +71,8 @@ CXXINCLUDES-$(CONFIG_LIBGCC) += -I$(LIBGCC_BASE)/include
 CINCLUDES-$(CONFIG_LIBBACKTRACE)   += -I$(LIBGCC_BASE)/libbacktrace/include
 CXXINCLUDES-$(CONFIG_LIBBACKTRACE) += -I$(LIBGCC_BASE)/libbacktrace/include
 
-CINCLUDES-$(CONFIG_LIBFFI)   += -I$(LIBGCC_BASE)/libffi/include
-CXXINCLUDES-$(CONFIG_LIBFFI) += -I$(LIBGCC_BASE)/libffi/include
+CINCLUDES-$(CONFIG_LIBFFI)   += -I$(LIBFFI_INC)
+CXXINCLUDES-$(CONFIG_LIBFFI) += -I$(LIBFFI_INC)
 
 ################################################################################
 # libbacktrace code
@@ -100,9 +102,9 @@ LIBBACKTRACE_SRCS-y += $(LIBBACKTRACE_EXTRACTED)/mmap.c
 ################################################################################
 # libffi code
 ################################################################################
-LIBFFI_COMMON_CINCLUDES-y = -I$(LIBGCC_BASE)/libffi/include \
+LIBFFI_COMMON_CINCLUDES-y = -I$(LIBFFI_INC) \
        -I$(LIBGCC_EXTRACTED)/include -I$(LIBFFI_EXTRACTED)/include \
-       -I$(LIBGCC_BASE)/libffi/include/config
+       -I$(LIBFFI_INC)/config
 LIBFFI_COMMON_CINCLUDES-$(CONFIG_ARCH_X86_64) += -I$(LIBFFI_EXTRACTED)/src/x86
 LIBFFI_ASINCLUDES-y = $(LIBFFI_COMMON_CINCLUDES-y)
 LIBFFI_CINCLUDES-y  = $(LIBFFI_COMMON_CINCLUDES-y)
@@ -113,11 +115,15 @@ LIBFFI_CFLAGS-y += -DHAVE_CONFIG_H -fexceptions -Wall \
 
 ifneq ($(CONFIG_LIBPYTHON3_EXTENSION_CTYPES),y)
 LIBFFI_SRCS-y += $(LIBFFI_EXTRACTED)/src/types.c
-LIBFFI_SRCS-y += $(LIBFFI_EXTRACTED)/src/closures.c
 endif
+LIBFFI_SRCS-y += $(LIBFFI_EXTRACTED)/src/closures.c
 LIBFFI_SRCS-y += $(LIBFFI_EXTRACTED)/src/java_raw_api.c
 LIBFFI_SRCS-y += $(LIBFFI_EXTRACTED)/src/prep_cif.c
 LIBFFI_SRCS-y += $(LIBFFI_EXTRACTED)/src/raw_api.c
 LIBFFI_SRCS-$(CONFIG_ARCH_X86_64) += $(LIBFFI_EXTRACTED)/src/x86/ffi64.c
 LIBFFI_SRCS-$(CONFIG_ARCH_X86_64) += $(LIBFFI_EXTRACTED)/src/x86/unix64.S
+ifeq ($(CONFIG_GCC_RELEASE1420),y)
+LIBFFI_SRCS-$(CONFIG_ARCH_X86_64) += $(LIBFFI_EXTRACTED)/src/x86/ffiw64.c
+LIBFFI_SRCS-$(CONFIG_ARCH_X86_64) += $(LIBFFI_EXTRACTED)/src/x86/win64.S
+endif
 
