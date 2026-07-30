@@ -12,10 +12,10 @@
 #define HAVE_DECL_STRNLEN 1
 
 /* Define to 1 if you have the <dlfcn.h> header file. */
-#define HAVE_DLFCN_H 1
+/* #undef HAVE_DLFCN_H */
 
 /* Define if dl_iterate_phdr is available. */
-#define HAVE_DL_ITERATE_PHDR 1
+/* #undef HAVE_DL_ITERATE_PHDR */
 
 /* Define to 1 if you have the fcntl function */
 #define HAVE_FCNTL 1
@@ -30,7 +30,7 @@
 #define HAVE_INTTYPES_H 1
 
 /* Define to 1 if you have the <link.h> header file. */
-#define HAVE_LINK_H 1
+/* #undef HAVE_LINK_H */
 
 /* Define to 1 if you have the <memory.h> header file. */
 #define HAVE_MEMORY_H 1
