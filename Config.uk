@@ -9,6 +9,27 @@ menuconfig LIBGCC
 
 if LIBGCC
 
+choice
+        prompt "Version"
+        default GCC_RELEASE1420
+        help
+                Select the version of the upstream GCC stack
+                sources that will be downloaded.
+                Please note that you should run `make properclean`
+                whenever you change the version.
+
+config GCC_RELEASE730
+        bool "Release 7.3.0"
+        help
+                An official release from the GCC community.
+
+config GCC_RELEASE1420
+        bool "Release 14.2.0"
+        help
+                An official release from the GCC community.
+
+endchoice
+
 config LIBBACKTRACE
 	bool "libbacktrace library"
 	default n

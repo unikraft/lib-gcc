@@ -44,7 +44,11 @@ $(eval $(call addlib_s,libffi,$(CONFIG_LIBFFI)))
 ################################################################################
 # Original sources
 ################################################################################
+ifeq ($(CONFIG_GCC_RELEASE1420),y)
+LIBGCC_VERSION=14.2.0
+else
 LIBGCC_VERSION=7.3.0
+endif
 LIBGCC_URL=https://ftp.gnu.org/gnu/gcc/gcc-$(LIBGCC_VERSION)/gcc-$(LIBGCC_VERSION).tar.gz
 LIBGCC_SUBDIR=gcc-$(LIBGCC_VERSION)
 $(eval $(call fetch,libgcc,$(LIBGCC_URL)))
